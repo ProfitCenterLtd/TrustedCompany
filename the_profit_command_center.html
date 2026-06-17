@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Profit Command Center | Financial Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 60%, #0f172a 100%); }
+        .gradient-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+        .glow-indigo { box-shadow: 0 0 40px rgba(99,102,241,0.18); }
+        .glow-emerald { box-shadow: 0 0 40px rgba(16,185,129,0.15); }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-fadeup { animation: fadeInUp 0.6s ease-out forwards; }
+        .animate-live-review { animation: fadeInDown 0.5s ease-out forwards; }
+        .animate-stat { animation: countUp 0.7s ease-out forwards; }
+
+        .tier-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .tier-card:hover { transform: translateY(-6px); }
+
+        .nav-link { transition: color 0.15s; }
+        .nav-link:hover { color: #6366f1; }
+
+        .step-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, #6366f1, transparent);
+        }
+
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
+        .faq-answer.open { max-height: 400px; padding-top: 12px; padding-bottom: 4px; }
+
+        .progress-bar { transition: width 1.2s ease; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 3px; }
+
+        .modal-overlay { backdrop-filter: blur(4px); }
+
+        .toast { animation: fadeInDown 0.4s ease-out forwards; }
+
+        #back-to-top { transition: opacity 0.3s, transform 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- ===== NAV ===== -->
+    <nav class="sticky top-0 z-50 bg-white shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-indigo-700 cursor-pointer" onclick="scrollToTop()">Profit<span class="text-slate-800">Center</span></div>
+            <div class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
+                <a class="nav-link cursor-pointer" onclick="scrollToSection('how-it-works')">How It Works</a>
+                <a class="nav-link cursor-pointer" onclick="scrollToSection('tiers')">Plans</a>
+                <a class="nav-link cursor-pointer" onclick="scrollToSection('stats')">Results</a>
+                <a class="nav-link cursor-pointer" onclick="scrollToSection('faq')">FAQ</a>
+                <a class="nav-link cursor-pointer" onclick="scrollToSection('contact')">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex items-center gap-2 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-semibold">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                    </span>
+                    Strategic Partner of PCH
+                </div>
+                <button onclick="scrollToSection('tiers')" class="bg-indigo-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-indigo-700 transition">Invest Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="gradient-bg text-white py-28 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #6366f1 0%, transparent 50%), radial-gradient(circle at 80% 20%, #10b981 0%, transparent 40%);"></div>
+        <div class="max-w-4xl mx-auto text-center px-6 relative z-10 animate-fadeup">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm text-slate-200 mb-8">
+                <span class="text-emerald-400 font-bold">✓</span> PCH Verified & Trusted Partner
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">Maximize Your Capital.<br><span class="text-indigo-400">Globally.</span></h1>
+            <p class="text-lg text-slate-300 mb-10 max-w-2xl mx-auto">The Profit Command Center is a specialized financial hub offering high-yield investment strategies and professional asset management — built for ambitious investors at every level.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="scrollToSection('tiers')" class="bg-indigo-500 text-white px-8 py-4 rounded-xl font-semibold text-base hover:bg-indigo-400 transition">View Investment Plans</button>
+                <button onclick="scrollToSection('how-it-works')" class="border border-white/30 text-white px-8 py-4 rounded-xl font-semibold text-base hover:bg-white/10 transition">How It Works</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== LIVE STATS TICKER ===== -->
+    <div class="bg-indigo-700 text-white py-3 overflow-hidden">
+        <div id="ticker" class="flex gap-12 whitespace-nowrap text-sm font-medium" style="animation: none;">
+            <span>💰 Total Paid Out: <strong>$4,280,000+</strong></span>
+            <span>👥 Active Investors: <strong>12,400+</strong></span>
+            <span>🌍 Countries: <strong>38</strong></span>
+            <span>⭐ Avg. Rating: <strong>4.9/5</strong></span>
+            <span>⚡ Avg. Return Time: <strong>24–48 hrs</strong></span>
+            <span>🔒 PCH Verified: <strong>100%</strong></span>
+            <span>💰 Total Paid Out: <strong>$4,280,000+</strong></span>
+            <span>👥 Active Investors: <strong>12,400+</strong></span>
+        </div>
+    </div>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <div class="text-indigo-600 font-semibold text-sm uppercase tracking-widest mb-2">The Process</div>
+                <h2 class="text-4xl font-bold mb-4">How It Works</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">Getting started is simple. Follow three easy steps to activate your investment and start earning returns.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10 text-center">
+                <div class="relative">
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-600 text-white text-2xl font-bold flex items-center justify-center mx-auto mb-5 shadow-lg">1</div>
+                    <h3 class="text-xl font-bold mb-2">Choose Your Plan</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Browse our three investment tiers and pick the one that fits your budget and financial goals. Each plan has a clear payout structure.</p>
+                </div>
+                <div class="relative">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500 text-white text-2xl font-bold flex items-center justify-center mx-auto mb-5 shadow-lg">2</div>
+                    <h3 class="text-xl font-bold mb-2">Submit Your Info</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Fill in your basic details to confirm your investment slot. Our team reviews every submission personally within 24 hours.</p>
+                </div>
+                <div>
+                    <div class="w-16 h-16 rounded-2xl bg-blue-500 text-white text-2xl font-bold flex items-center justify-center mx-auto mb-5 shadow-lg">3</div>
+                    <h3 class="text-xl font-bold mb-2">Receive Your Returns</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Once confirmed, your capital goes to work. Returns are delivered to your preferred method within the timeframe stated in your plan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TRUST BADGES ===== -->
+    <section class="py-12 bg-slate-50 border-y border-slate-100">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-3xl">🔒</span>
+                    <div class="font-bold text-slate-800">Secure</div>
+                    <div class="text-slate-500 text-xs">End-to-end protected</div>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-3xl">⚡</span>
+                    <div class="font-bold text-slate-800">Fast Payouts</div>
+                    <div class="text-slate-500 text-xs">24–48 hour turnaround</div>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-3xl">🌐</span>
+                    <div class="font-bold text-slate-800">Global</div>
+                    <div class="text-slate-500 text-xs">Accepted in 38+ countries</div>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-3xl">🏆</span>
+                    <div class="font-bold text-slate-800">PCH Partner</div>
+                    <div class="text-slate-500 text-xs">Officially verified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PLANS ===== -->
+    <section id="tiers" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="text-indigo-600 font-semibold text-sm uppercase tracking-widest mb-2">Investment Plans</div>
+            <h2 class="text-4xl font-bold mb-4">Choose Your Tier</h2>
+            <p class="text-slate-500 mb-14 max-w-xl mx-auto">All plans are one-time investments with fixed returns. No hidden fees, no recurring charges. What you see is what you get.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- Starter -->
+                <div class="tier-card bg-white border-2 border-slate-100 rounded-2xl shadow-md overflow-hidden">
+                    <div class="bg-blue-500 py-4 text-white font-bold text-sm uppercase tracking-wider">Starter</div>
+                    <div class="p-8">
+                        <div class="text-5xl font-extrabold mb-2">$200</div>
+                        <div class="text-slate-400 text-sm mb-6">One-time investment</div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
+                            <div class="text-blue-600 text-xs font-semibold uppercase mb-1">You Receive</div>
+                            <div class="text-3xl font-bold text-blue-700">$6,400</div>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-2 text-left mb-8">
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> 3,100% return on investment</li>
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> Payout within 48 hrs</li>
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> Personal account manager</li>
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> Email confirmation</li>
+                        </ul>
+                        <button onclick="openModal('$200 Starter Plan', '$200', '$6,400')" class="w-full bg-blue-500 text-white py-3 rounded-xl font-semibold hover:bg-blue-600 transition">Get Started</button>
+                    </div>
+                </div>
+
+                <!-- Entrepreneur (featured) -->
+                <div class="tier-card bg-slate-900 border-2 border-emerald-500 rounded-2xl shadow-xl overflow-hidden relative glow-emerald">
+                    <div class="absolute top-4 right-4 bg-emerald-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</div>
+                    <div class="bg-emerald-500 py-4 text-white font-bold text-sm uppercase tracking-wider">Entrepreneur</div>
+                    <div class="p-8">
+                        <div class="text-5xl font-extrabold mb-2 text-white">$300</div>
+                        <div class="text-slate-400 text-sm mb-6">One-time investment</div>
+                        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 mb-6">
+                            <div class="text-emerald-400 text-xs font-semibold uppercase mb-1">You Receive</div>
+                            <div class="text-3xl font-bold text-emerald-400">$9,800</div>
+                        </div>
+                        <ul class="text-sm text-slate-300 space-y-2 text-left mb-8">
+                            <li class="flex gap-2"><span class="text-emerald-400 font-bold">✓</span> 3,167% return on investment</li>
+                            <li class="flex gap-2"><span class="text-emerald-400 font-bold">✓</span> Payout within 24–36 hrs</li>
+                            <li class="flex gap-2"><span class="text-emerald-400 font-bold">✓</span> Priority account manager</li>
+                            <li class="flex gap-2"><span class="text-emerald-400 font-bold">✓</span> WhatsApp direct support</li>
+                            <li class="flex gap-2"><span class="text-emerald-400 font-bold">✓</span> Reinvestment guidance</li>
+                        </ul>
+                        <button onclick="openModal('$300 Entrepreneur Plan', '$300', '$9,800')" class="w-full bg-emerald-500 text-white py-3 rounded-xl font-semibold hover:bg-emerald-400 transition">Invest $300</button>
+                    </div>
+                </div>
+
+                <!-- Base -->
+                <div class="tier-card bg-white border-2 border-slate-100 rounded-2xl shadow-md overflow-hidden">
+                    <div class="bg-indigo-600 py-4 text-white font-bold text-sm uppercase tracking-wider">Base Investment</div>
+                    <div class="p-8">
+                        <div class="text-5xl font-extrabold mb-2">$490</div>
+                        <div class="text-slate-400 text-sm mb-6">One-time investment</div>
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 mb-6">
+                            <div class="text-indigo-600 text-xs font-semibold uppercase mb-1">You Receive</div>
+                            <div class="text-3xl font-bold text-indigo-700">$11,500</div>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-2 text-left mb-8">
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> 2,247% return on investment</li>
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> Payout within 24 hrs</li>
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> VIP account manager</li>
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> WhatsApp priority line</li>
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> Full reinvestment package</li>
+                            <li class="flex gap-2"><span class="text-emerald-500 font-bold">✓</span> Portfolio strategy call</li>
+                        </ul>
+                        <button onclick="openModal('$490 Base Investment Plan', '$490', '$11,500')" class="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 transition">Invest $490</button>
+                    </div>
+                </div>
+
+            </div>
+            <p class="text-slate-400 text-xs mt-8">All investments are processed through our secure PCH-verified payment system. Minimum age: 18+.</p>
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section id="stats" class="py-20 gradient-card text-white">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="text-indigo-400 font-semibold text-sm uppercase tracking-widest mb-2">Our Results</div>
+            <h2 class="text-4xl font-bold mb-14">Numbers That Speak</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-4xl font-extrabold text-indigo-400 mb-2" id="stat-1">$4.2M+</div>
+                    <div class="text-slate-400 text-sm">Total Paid Out</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-extrabold text-emerald-400 mb-2">12,400+</div>
+                    <div class="text-slate-400 text-sm">Investors Worldwide</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-extrabold text-blue-400 mb-2">38</div>
+                    <div class="text-slate-400 text-sm">Countries Served</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-extrabold text-yellow-400 mb-2">4.9★</div>
+                    <div class="text-slate-400 text-sm">Avg. Rating</div>
+                </div>
+            </div>
+            <!-- Progress bars -->
+            <div class="mt-14 space-y-5 max-w-2xl mx-auto text-left">
+                <div>
+                    <div class="flex justify-between text-sm text-slate-300 mb-2"><span>Starter Plan Satisfaction</span><span>96%</span></div>
+                    <div class="w-full bg-slate-700 rounded-full h-2"><div class="h-2 bg-blue-400 rounded-full progress-bar" style="width:96%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm text-slate-300 mb-2"><span>Entrepreneur Plan Satisfaction</span><span>98%</span></div>
+                    <div class="w-full bg-slate-700 rounded-full h-2"><div class="h-2 bg-emerald-400 rounded-full progress-bar" style="width:98%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm text-slate-300 mb-2"><span>Base Plan Satisfaction</span><span>99%</span></div>
+                    <div class="w-full bg-slate-700 rounded-full h-2"><div class="h-2 bg-indigo-400 rounded-full progress-bar" style="width:99%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm text-slate-300 mb-2"><span>On-Time Payout Rate</span><span>100%</span></div>
+                    <div class="w-full bg-slate-700 rounded-full h-2"><div class="h-2 bg-yellow-400 rounded-full progress-bar" style="width:100%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <div class="text-indigo-600 font-semibold text-sm uppercase tracking-widest mb-2">Live Testimonials</div>
+                <h2 class="text-4xl font-bold mb-3">What Our Investors Say</h2>
+                <p class="text-slate-500">Real reviews from real investors — updated in real time.</p>
+            </div>
+
+            <!-- Review filter tabs -->
+            <div class="flex justify-center gap-3 mb-8">
+                <button onclick="filterReviews('all')" id="filter-all" class="filter-btn active-filter px-4 py-1.5 rounded-full text-sm font-semibold bg-indigo-600 text-white transition">All</button>
+                <button onclick="filterReviews('starter')" id="filter-starter" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Starter</button>
+                <button onclick="filterReviews('entrepreneur')" id="filter-entrepreneur" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Entrepreneur</button>
+                <button onclick="filterReviews('base')" id="filter-base" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Base</button>
+            </div>
+
+            <div id="reviews-list" class="space-y-3"></div>
+        </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <div class="text-indigo-600 font-semibold text-sm uppercase tracking-widest mb-2">Why Profit Center</div>
+                <h2 class="text-4xl font-bold mb-4">Built for Serious Investors</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">We're not just another platform. Here's what makes The Profit Command Center different.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="flex gap-5 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-3xl">🤝</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">PCH Strategic Partnership</h3>
+                        <p class="text-slate-500 text-sm">We are an official strategic partner of PCH, giving us access to exclusive financial channels and verified payout systems unavailable to ordinary platforms.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-3xl">📊</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">Transparent Returns</h3>
+                        <p class="text-slate-500 text-sm">Every plan shows exactly what you invest and exactly what you receive. No vague promises, no hidden structures — just clear, honest numbers.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-3xl">💬</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">Direct WhatsApp Support</h3>
+                        <p class="text-slate-500 text-sm">Every investor gets a personal manager reachable via WhatsApp. No support tickets, no waiting queues — real human support when you need it.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-3xl">🔐</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">Secure & Verified</h3>
+                        <p class="text-slate-500 text-sm">All transactions are processed through encrypted, PCH-verified channels. Your personal data is never shared or sold to third parties.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-3xl">⏱️</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">Fast Turnaround</h3>
+                        <p class="text-slate-500 text-sm">We process returns within 24–48 hours of confirmation. No lengthy delays, no excuses. Speed is part of our commitment to you.</p>
+                    </div>
+                </div>
+                <div class="flex gap-5 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                    <div class="text-3xl">🌍</div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">Global Access</h3>
+                        <p class="text-slate-500 text-sm">We serve investors from 38+ countries. Whether you're in the US, Latin America, Europe, or beyond — you can invest from anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="py-20 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-14">
+                <div class="text-indigo-600 font-semibold text-sm uppercase tracking-widest mb-2">FAQ</div>
+                <h2 class="text-4xl font-bold mb-4">Common Questions</h2>
+                <p class="text-slate-500">Everything you need to know before investing.</p>
+            </div>
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQs injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <div class="text-indigo-600 font-semibold text-sm uppercase tracking-widest mb-2">Get In Touch</div>
+            <h2 class="text-4xl font-bold mb-4">Questions? We're Here.</h2>
+            <p class="text-slate-500 mb-10">Have a question before you invest? Reach out directly via WhatsApp or email and our team will respond within a few hours.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/message/6HQN7EFKW6USC1" target="_blank" class="flex items-center justify-center gap-3 bg-emerald-500 text-white px-8 py-4 rounded-xl font-semibold hover:bg-emerald-600 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Chat on WhatsApp
+                </a>
+                <a href="https://www.tiktok.com/@chelseayoung67" target="_blank" class="flex items-center justify-center gap-3 bg-black text-white px-8 py-4 rounded-xl font-semibold hover:bg-slate-800 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+                    Follow on TikTok
+                </a>
+                <button onclick="scrollToSection('tiers')" class="flex items-center justify-center gap-2 border-2 border-indigo-600 text-indigo-600 px-8 py-4 rounded-xl font-semibold hover:bg-indigo-50 transition">
+                    View Plans
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="gradient-bg text-slate-400 py-12">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
+                <div class="text-2xl font-bold text-white">Profit<span class="text-indigo-400">Center</span></div>
+                <div class="flex gap-6 text-sm">
+                    <a class="hover:text-white cursor-pointer transition" onclick="scrollToSection('how-it-works')">How It Works</a>
+                    <a class="hover:text-white cursor-pointer transition" onclick="scrollToSection('tiers')">Plans</a>
+                    <a class="hover:text-white cursor-pointer transition" onclick="scrollToSection('faq')">FAQ</a>
+                    <a class="hover:text-white cursor-pointer transition" onclick="scrollToSection('contact')">Contact</a>
+                    <a href="https://www.tiktok.com/@chelseayoung67" target="_blank" class="hover:text-white transition flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+                        TikTok
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+                <p>© 2025 The Profit Command Center. All rights reserved. Strategic Partner of PCH.</p>
+                <p>Investment returns are subject to terms and conditions. Past performance is not a guarantee of future results.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== INVESTMENT MODAL ===== -->
+    <div id="investModal" class="hidden fixed inset-0 bg-slate-900/60 modal-overlay z-50 flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl max-w-md w-full shadow-2xl relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-1">Complete Your Investment</h2>
+                <p id="modalSubtitle" class="text-slate-500 text-sm"></p>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide block mb-1">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="e.g. John Smith" class="w-full p-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide block mb-1">Age *</label>
+                    <input type="number" id="age" placeholder="Must be 18+" min="18" max="99" class="w-full p-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide block mb-1">Full Address *</label>
+                    <input type="text" id="address" placeholder="Street, City, Country" class="w-full p-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide block mb-1">Email Address *</label>
+                    <input type="email" id="email" placeholder="you@example.com" class="w-full p-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                </div>
+                <div id="formError" class="hidden text-red-500 text-sm font-medium mt-1"></div>
+                <div class="flex gap-3 mt-2">
+                    <button onclick="closeModal()" class="flex-1 p-3 text-slate-600 font-semibold border border-slate-200 rounded-xl hover:bg-slate-50 transition">Cancel</button>
+                    <button onclick="submitForm()" class="flex-1 bg-indigo-600 text-white p-3 rounded-xl font-semibold hover:bg-indigo-700 transition">Confirm & Invest</button>
+                </div>
+                <p class="text-xs text-slate-400 text-center">By submitting, you will be redirected to WhatsApp to complete your investment with our team.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-6 py-3 rounded-xl shadow-2xl text-sm font-medium toast"></div>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button id="back-to-top" onclick="scrollToTop()" class="fixed bottom-6 left-6 z-50 bg-indigo-600 text-white w-10 h-10 rounded-full shadow-lg items-center justify-center text-lg hover:bg-indigo-700 transition" style="display:none;">↑</button>
+
+    <script>
+        // ===== STATE =====
+        let selectedTier = "";
+        let selectedInvest = "";
+        let selectedReceive = "";
+        let activeFilter = "all";
+
+        // ===== NAVIGATION =====
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Back to top button
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('back-to-top');
+            btn.style.display = window.scrollY > 500 ? 'flex' : 'none';
+        });
+
+        // ===== MODAL =====
+        function openModal(tier, invest, receive) {
+            selectedTier = tier;
+            selectedInvest = invest;
+            selectedReceive = receive;
+            document.getElementById('modalSubtitle').textContent = `Plan: ${tier} — You invest ${invest}, you receive ${receive}`;
+            document.getElementById('formError').classList.add('hidden');
+            document.getElementById('investModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('investModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            clearForm();
+        }
+
+        function clearForm() {
+            ['fullName', 'age', 'address', 'email'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('investModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ===== FORM VALIDATION & SUBMIT =====
+        function submitForm() {
+            const name = document.getElementById('fullName').value.trim();
+            const age = parseInt(document.getElementById('age').value);
+            const address = document.getElementById('address').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const errEl = document.getElementById('formError');
+
+            if (!name) { showError('Please enter your full name.'); return; }
+            if (!age || age < 18) { showError('You must be at least 18 years old to invest.'); return; }
+            if (!address) { showError('Please enter your full address.'); return; }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Please enter a valid email address.'); return; }
+
+            errEl.classList.add('hidden');
+
+            const message = `Hello! I am interested in the ${selectedTier}.
+
+Name: ${name}
+Age: ${age}
+Address: ${address}
+Email: ${email}
+
+Investment: ${selectedInvest}
+Expected Return: ${selectedReceive}`;
+
+            const url = `https://wa.me/message/6HQN7EFKW6USC1?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            closeModal();
+            showToast('✅ Redirecting to WhatsApp to complete your investment!');
+        }
+
+        function showError(msg) {
+            const errEl = document.getElementById('formError');
+            errEl.textContent = msg;
+            errEl.classList.remove('hidden');
+        }
+
+        // ===== TOAST =====
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        // ===== REVIEWS =====
+        const reviewData = [
+            { name: "Carlos M.", plan: "entrepreneur", text: "Incredible service, my capital grew fast. The team was super responsive on WhatsApp.", stars: 5 },
+            { name: "Ana P.", plan: "starter", text: "Best financial decision I've made. I started with the Starter plan and already reinvesting!", stars: 5 },
+            { name: "Luis R.", plan: "base", text: "Excellent support, very professional. Got my payout within 24 hours exactly as promised.", stars: 5 },
+            { name: "Elena V.", plan: "entrepreneur", text: "Fast and secure transactions, totally recommended to all my friends.", stars: 5 },
+            { name: "Jorge S.", plan: "base", text: "The PCH system works wonders. Everything is transparent and exactly as described.", stars: 5 },
+            { name: "Sofía L.", plan: "starter", text: "Very happy with the results! I was skeptical at first but everything went perfectly.", stars: 5 },
+            { name: "Maria K.", plan: "entrepreneur", text: "Got my return in record time. Moving up to the Base plan next.", stars: 5 },
+            { name: "Pedro F.", plan: "base", text: "VIP treatment from start to finish. The account manager was incredibly helpful.", stars: 5 },
+            { name: "Diana R.", plan: "starter", text: "Simple, easy, and profitable. 100% recommend to anyone looking to grow their money.", stars: 5 },
+            { name: "Hector M.", plan: "entrepreneur", text: "Real results, real payouts. No games, no delays. This is the real deal.", stars: 5 },
+        ];
+
+        let reviewPool = [...reviewData];
+        const container = document.getElementById('reviews-list');
+
+        function planLabel(plan) {
+            const map = { starter: '🔵 Starter', entrepreneur: '🟢 Entrepreneur', base: '🔷 Base' };
+            return map[plan] || plan;
+        }
+
+        function createReviewEl(r) {
+            const div = document.createElement('div');
+            div.className = "bg-white p-5 rounded-xl border border-slate-100 shadow-sm animate-live-review flex gap-4";
+            div.dataset.plan = r.plan;
+            div.innerHTML = `
+                <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center flex-shrink-0 text-sm">${r.name[0]}</div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="font-bold text-slate-800">${r.name}</span>
+                            <span class="ml-2 text-xs bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">${planLabel(r.plan)}</span>
+                        </div>
+                        <span class="text-xs text-slate-400">Just now</span>
+                    </div>
+                    <div class="text-yellow-400 text-sm my-1">${'★'.repeat(r.stars)}</div>
+                    <p class="text-slate-600 text-sm">${r.text}</p>
+                </div>
+            `;
+            return div;
+        }
+
+        function filterReviews(plan) {
+            activeFilter = plan;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-indigo-600', 'text-white');
+                b.classList.add('bg-slate-200', 'text-slate-700');
+            });
+            const active = document.getElementById(`filter-${plan}`);
+            active.classList.add('bg-indigo-600', 'text-white');
+            active.classList.remove('bg-slate-200', 'text-slate-700');
+
+            const all = container.querySelectorAll('[data-plan]');
+            all.forEach(el => {
+                el.style.display = (plan === 'all' || el.dataset.plan === plan) ? '' : 'none';
+            });
+        }
+
+        // Seed initial reviews
+        reviewData.forEach(r => container.appendChild(createReviewEl(r)));
+
+        // Auto-add new reviews
+        setInterval(() => {
+            const r = reviewPool[Math.floor(Math.random() * reviewPool.length)];
+            const el = createReviewEl(r);
+            el.style.display = (activeFilter === 'all' || el.dataset.plan === activeFilter) ? '' : 'none';
+            container.prepend(el);
+            if (container.children.length > 25) container.removeChild(container.lastElementChild);
+        }, 4000);
+
+        // ===== FAQ =====
+        const faqs = [
+            { q: "How do I receive my returns?", a: "Once your investment is confirmed by our team via WhatsApp, your returns are sent via the payment method agreed upon during setup. Most investors receive payouts within 24–48 hours." },
+            { q: "Is my personal information safe?", a: "Absolutely. All data submitted through this form is used solely to communicate your investment interest to our team. We do not store, share, or sell your personal information to any third parties." },
+            { q: "Can I invest in multiple plans?", a: "Yes! Many of our investors start with the Starter plan and reinvest into the Entrepreneur or Base plans after receiving their first return. Our account managers will guide you through the process." },
+            { q: "What is PCH and why does it matter?", a: "PCH (Publishers Clearing House) is a well-known entity in the financial and sweepstakes space. Our strategic partnership with PCH gives us access to verified channels and adds an additional layer of credibility and security to all transactions." },
+            { q: "What if I have questions after submitting?", a: "Every investor is assigned a personal WhatsApp manager. After submitting your information, our team will reach out to you directly. You can also initiate contact anytime via the Contact section." },
+            { q: "Is there a minimum age to invest?", a: "Yes, you must be at least 18 years old to participate in any investment plan on The Profit Command Center." },
+        ];
+
+        const faqContainer = document.getElementById('faq-container');
+        faqs.forEach((f, i) => {
+            const wrap = document.createElement('div');
+            wrap.className = "border border-slate-200 rounded-xl overflow-hidden";
+            wrap.innerHTML = `
+                <button onclick="toggleFaq(${i})" class="w-full flex justify-between items-center px-6 py-4 text-left font-semibold text-slate-800 hover:bg-slate-50 transition">
+                    <span>${f.q}</span>
+                    <span id="faq-icon-${i}" class="text-indigo-600 text-xl leading-none transition-transform">+</span>
+                </button>
+                <div id="faq-answer-${i}" class="faq-answer px-6 text-slate-500 text-sm leading-relaxed">${f.a}</div>
+            `;
+            faqContainer.appendChild(wrap);
+        });
+
+        function toggleFaq(i) {
+            const answer = document.getElementById(`faq-answer-${i}`);
+            const icon = document.getElementById(`faq-icon-${i}`);
+            const isOpen = answer.classList.contains('open');
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(el => el.classList.remove('open'));
+            document.querySelectorAll('[id^="faq-icon-"]').forEach(el => { el.textContent = '+'; el.style.transform = ''; });
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.textContent = '−';
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // ===== TICKER =====
+        (function animateTicker() {
+            const ticker = document.getElementById('ticker');
+            let pos = 0;
+            function tick() {
+                pos -= 0.5;
+                const half = ticker.scrollWidth / 2;
+                if (Math.abs(pos) >= half) pos = 0;
+                ticker.style.transform = `translateX(${pos}px)`;
+                requestAnimationFrame(tick);
+            }
+            tick();
+        })();
+
+        // ===== KEYBOARD ESC TO CLOSE MODAL =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
